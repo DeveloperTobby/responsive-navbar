@@ -1,0 +1,29 @@
+
+
+const hamburger = document.querySelector(".hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+hamburger.addEventListener("click", () => {
+  // Toggle active class on both elements
+  hamburger.classList.toggle("active");
+  navLinks.classList.toggle("active");
+});
+
+// Close menu when clicking a link (good mobile UX)
+document.querySelectorAll(".nav-links a").forEach((link) => {
+  link.addEventListener("click", () => {
+    hamburger.classList.remove("active");
+    navLinks.classList.remove("active");
+  });
+});
+
+// Optional: close menu when clicking outside
+document.addEventListener("click", (e) => {
+    
+  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+    hamburger.classList.remove("active");
+    navLinks.classList.remove("active");
+  }
+});
+
+
